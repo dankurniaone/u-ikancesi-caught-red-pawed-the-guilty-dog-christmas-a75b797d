@@ -1,4 +1,9 @@
-"""Caught Red-Pawed: copy the committed picture to the judge path."""
+"""Caught Red-Pawed: copy the committed photo composite to the judge path.
+
+entry.png is built from two freely licensed Wikimedia Commons photos
+(see README.md for sources and licenses). This script only copies it,
+using the standard library alone.
+"""
 
 import os
 import shutil
