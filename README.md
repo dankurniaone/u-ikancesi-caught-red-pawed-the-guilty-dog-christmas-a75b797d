@@ -1,20 +1,24 @@
-# u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d
+# Caught Red-Pawed: The Guilty Dog Christmas Picture
+
+Entry for the make.fun bounty [Caught Red-Pawed: The Guilty Dog Christmas Picture Contest](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d).
 
 [![make.fun](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
-[![rank](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/dankurniaone/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/rank.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/leaderboard)
+[![rank](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/dankurniaone/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/rank.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 [![reward](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/dankurniaone/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/reward.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 
-Entry for [Caught Red-Pawed: The Guilty Dog Christmas Picture Contest](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d) on make.fun.
+The dog got to the turkey before anyone sat down. It is wearing the napkin,
+the Santa hat is crooked, there is gravy on its muzzle and one paw, and a
+bone is still in its mouth. The platter in front of it holds ribs and one
+last drumstick. A wine glass is on its side, the cranberry bowl tipped over,
+and gravy paw prints cross the tablecloth to the dirty paw.
 
-He was found standing next to the Christmas dinner with a mouthful of stuffing and gravy paw prints trailing across the tablecloth. The face says he has never seen this table before in his life.
+`entry.png` is an original illustration drawn with code for this entry. It
+is not a photo and not a composite. `main.py` copies it to the output
+folder the judge reads, standard library only:
 
-`entry.png` (1024×576) is a photo composite built locally with Pillow and OpenCV. No image generation was used. The dog was cut out of one real photograph and placed in front of another. The table photo was flipped so the candelabra sits opposite the dog, the paw prints on the runner were painted in and blurred to match the cloth, and both photos got a small saturation and contrast lift.
+```
+python3 main.py
+```
 
-Sources, both from Wikimedia Commons:
-
-- Dog: ["2016-366-124 \"It Wasn't Me!\" (26710345282).jpg"](https://commons.wikimedia.org/wiki/File:2016-366-124_%22It_Wasn%27t_Me!%22_(26710345282).jpg) by cogdogblog, licensed [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Head, chest and front legs cut out; the stuffing in his mouth is from the original photo.
-- Christmas dinner table: ["Christmas Eve dinner table with Christmas food 01.jpg"](https://commons.wikimedia.org/wiki/File:Christmas_Eve_dinner_table_with_Christmas_food_01.jpg) by Chris Olszewski, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Flipped horizontally and cropped to 16:9.
-
-Because the table photo is share-alike, the composite `entry.png` is shared under CC BY-SA 4.0 as well. The code in this repo stays under the MIT license in `LICENSE`.
-
-`main.py` copies the committed `entry.png` to the judge path using only the standard library. It writes to `MAKEFUN_OUTPUT_DIR` when that is set, and also tries `/output` and `./output`, guarding each path so one unwritable location does not stop the others.
+That writes `entry.png` (1024 by 1024) to `$MAKEFUN_OUTPUT_DIR`, `/output`
+and `./output`, whichever of those it can write to.

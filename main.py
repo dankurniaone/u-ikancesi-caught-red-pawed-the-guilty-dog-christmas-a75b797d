@@ -1,55 +1,46 @@
-"""Copy the committed entry.png to wherever the judge expects it.
+"""Caught red-pawed: write the guilty dog picture where the judge reads it.
 
-The picture itself is finished and committed next to this file, so the
-whole job here is a careful file copy. Three destinations are tried:
-MAKEFUN_OUTPUT_DIR when the environment sets it, /output, and ./output.
-Each one is guarded on its own, because a read-only path in one place
-should not stop the copy landing somewhere the judge can read.
+The picture itself is entry.png, an original illustration drawn for this
+entry and shipped in the repo. This program only copies it to the output
+folder, using the standard library alone.
 """
 
 import os
 import shutil
-from pathlib import Path
 
 
-def destinations():
-    paths = []
+def output_dirs():
+    dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        paths.append(Path(env_dir) / "entry.png")
-    paths.append(Path("/output/entry.png"))
-    paths.append(Path("./output/entry.png"))
-    # MAKEFUN_OUTPUT_DIR can point at one of the fixed paths; copy once.
+        dirs.append(env_dir)
+    dirs.append("/output")
+    dirs.append(os.path.join(os.getcwd(), "output"))
     seen = set()
     unique = []
-    for path in paths:
-        key = os.path.abspath(path)
+    for folder in dirs:
+        key = os.path.abspath(folder)
         if key not in seen:
             seen.add(key)
-            unique.append(path)
+            unique.append(folder)
     return unique
 
 
 def main():
-    source = Path(__file__).resolve().parent / "entry.png"
-    if not source.is_file():
-        raise SystemExit(f"entry.png not found next to main.py: {source}")
-
-    written = []
-    for target in destinations():
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    if not os.path.isfile(source):
+        raise SystemExit("entry.png is missing beside main.py")
+    written = 0
+    for folder in output_dirs():
         try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-            if target.stat().st_size != source.stat().st_size:
-                raise OSError("copied file size does not match entry.png")
-            written.append(str(target))
-        except OSError as exc:
-            print(f"skipped {target}: {exc}")
-
-    if not written:
-        raise SystemExit("could not write entry.png to any output path")
-    for path in written:
-        print(f"wrote {path}")
+            os.makedirs(folder, exist_ok=True)
+            shutil.copyfile(source, os.path.join(folder, "entry.png"))
+            written += 1
+        except OSError:
+            continue
+    if written == 0:
+        raise SystemExit("could not write entry.png to any output folder")
 
 
 if __name__ == "__main__":
